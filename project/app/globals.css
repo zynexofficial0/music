@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 47% 6%;
+    --foreground: 210 40% 98%;
+    --card: 222 40% 9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 44% 8%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 199 89% 60%;
+    --primary-foreground: 222 47% 11%;
+    --secondary: 222 30% 14%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 222 30% 14%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 199 89% 60%;
+    --accent-foreground: 222 47% 11%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 222 25% 16%;
+    --input: 222 25% 16%;
+    --ring: 199 89% 60%;
+    --radius: 0.6rem;
+    --chart-1: 199 89% 60%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  html {
+    color-scheme: dark;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(222 25% 22%);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(222 30% 30%);
+}
+
+/* Glow utilities */
+.glow-blue {
+  box-shadow: 0 0 20px -2px hsl(199 89% 60% / 0.4);
+}
+.glow-blue-strong {
+  box-shadow: 0 0 40px -4px hsl(199 89% 60% / 0.5), 0 0 80px -10px hsl(199 89% 60% / 0.3);
+}
+.text-glow {
+  text-shadow: 0 0 20px hsl(199 89% 60% / 0.5);
+}
+
+.glass {
+  background: hsl(222 40% 10% / 0.6);
+  backdrop-filter: blur(12px);
+  border: 1px solid hsl(222 25% 18% / 0.6);
+}
+
+.gradient-mesh {
+  background-image:
+    radial-gradient(at 20% 20%, hsl(199 89% 60% / 0.12) 0px, transparent 50%),
+    radial-gradient(at 80% 0%, hsl(280 65% 60% / 0.08) 0px, transparent 50%),
+    radial-gradient(at 0% 80%, hsl(199 89% 60% / 0.06) 0px, transparent 50%);
+}
+
+/* Range input styling for vertical faders */
+input[type="range"].fader {
+  -webkit-appearance: none;
+  appearance: none;
+  writing-mode: vertical-lr;
+  direction: rtl;
+  width: 6px;
+  height: 100px;
+  background: hsl(222 25% 20%);
+  border-radius: 3px;
+  outline: none;
+}
+input[type="range"].fader::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 12px;
+  background: hsl(199 89% 60%);
+  border-radius: 2px;
+  cursor: pointer;
+  box-shadow: 0 0 8px hsl(199 89% 60% / 0.5);
+}
+
+/* Knob styling */
+.knob {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, hsl(222 30% 18%), hsl(222 35% 12%));
+  border: 1px solid hsl(222 25% 22%);
+  cursor: pointer;
+}
+.knob-indicator {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  width: 2px;
+  height: 10px;
+  background: hsl(199 89% 60%);
+  transform-origin: 50% 14px;
+  border-radius: 1px;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+.animate-pulse-glow {
+  animation: pulse-glow 1.5s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
